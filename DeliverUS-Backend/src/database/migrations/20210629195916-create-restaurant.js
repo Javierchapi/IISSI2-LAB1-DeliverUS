@@ -91,7 +91,6 @@ module.exports = {
           key: 'id'
         }
       }
-      // TODO: Include the rest of the fields of the Restaurants table
     })
   },
   down: async (queryInterface, Sequelize) => {

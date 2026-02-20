@@ -1,4 +1,5 @@
-import { Restaurant, Product, RestaurantCategory, ProductCategory } from '../models/models.js'
+// RestaurantController.js
+import { Restaurant, RestaurantCategory } from '../models/models.js'
 
 const index = async function (req, res) {
   try {
