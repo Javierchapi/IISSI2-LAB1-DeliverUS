@@ -1,4 +1,3 @@
-// const { SELECT } = require('sequelize/lib/query-types')
 module.exports = {
   up: async (queryInterface, Sequelize) => {
     await queryInterface.createTable('Restaurants', {
@@ -13,8 +12,7 @@ module.exports = {
         type: Sequelize.STRING
       },
       description: {
-        allowNull: true,
-        type: Sequelize.STRING
+        type: Sequelize.TEXT
       },
       address: {
         allowNull: false,
@@ -25,11 +23,11 @@ module.exports = {
         type: Sequelize.STRING
       },
       url: {
-        allowNull: true,
         type: Sequelize.STRING
       },
       shippingCosts: {
         allowNull: false,
+        defaultValue: 0.0,
         type: Sequelize.DOUBLE
       },
       averageServiceMinutes: {
@@ -37,20 +35,26 @@ module.exports = {
         type: Sequelize.DOUBLE
       },
       email: {
-        allowNull: true,
         type: Sequelize.STRING
       },
       phone: {
-        allowNull: true,
         type: Sequelize.STRING
       },
       logo: {
-        allowNull: true,
         type: Sequelize.STRING
       },
       heroImage: {
-        allowNull: true,
         type: Sequelize.STRING
+      },
+      status: {
+        type: Sequelize.ENUM,
+        values: [
+          'online',
+          'offline',
+          'closed',
+          'temporarily closed'
+        ],
+        defaultValue: 'offline'
       },
       createdAt: {
         allowNull: false,
@@ -65,6 +69,7 @@ module.exports = {
       userId: {
         allowNull: false,
         type: Sequelize.INTEGER,
+        onDelete: 'CASCADE',
         references: {
           model: {
             tableName: 'Users'
@@ -72,17 +77,8 @@ module.exports = {
           key: 'id'
         }
       },
-      status: {
-        allowNull: false,
-        type: Sequelize.ENUM,
-        values: [
-          'online',
-          'offline',
-          'closed',
-          'temporarily closed'
-        ]
-      },
       restaurantCategoryId: {
+        allowNull: false,
         type: Sequelize.INTEGER,
         references: {
           model: {
